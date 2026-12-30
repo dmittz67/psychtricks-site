@@ -8,7 +8,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
 :root{--bg:#0a0a0c;--card:#16161a;--card2:#1c1c21;--orange:#FF6B00;--red:#e01e2b;--red2:#c0392b;--text:#fff;--muted:#8b8b99;--border:rgba(255,255,255,.06);--green:#00E676;--purple-grad:linear-gradient(135deg,#7B2CBF,#9D4EDD)}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--text);min-height:100vh}
 .header{display:flex;justify-content:space-between;align-items:center;max-width:1400px;margin:0 auto;padding:30px 20px 10px}
 .logo{font-size:2.5rem;font-weight:800;background:linear-gradient(135deg,#FF6B00,#FF9E00);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
@@ -21,75 +21,78 @@ header{text-align:center;max-width:1400px;margin:0 auto}
 .filter-btn.active{background:linear-gradient(135deg,#FF6B00,#FF9E00);color:#fff;border-color:transparent}
 .tod{max-width:900px;margin:40px auto 20px;padding:0 20px}
 .tod-label{font-size:.8rem;text-transform:uppercase;letter-spacing:2px;color:var(--orange);font-weight:800;margin-bottom:14px;text-align:center}
-.container{max-width:1400px;margin:40px auto;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:28px}
+.container{max-width:1400px;margin:40px auto;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px}
 
-/* === FLIP КАРТОЧКА === */
-.flip{perspective:1600px;height:460px;cursor:pointer}
-.flip-inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+/* === FLIP === */
+.flip{perspective:1600px;cursor:pointer}
+.flip-inner{position:relative;width:100%;aspect-ratio:5/7;transition:transform .7s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
 .flip.flipped .flip-inner{transform:rotateY(180deg)}
 .flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-.flip-front{background:var(--red);color:#fff;padding:28px 26px;justify-content:space-between;box-shadow:0 10px 30px rgba(224,30,43,.3)}
-.flip-front .num-bg{position:absolute;right:-10px;bottom:-30px;font-size:240px;font-weight:900;line-height:.8;color:rgba(0,0,0,.12);pointer-events:none}
-.flip-front .sit{font-size:1.4rem;font-weight:900;text-transform:uppercase;line-height:1.25;position:relative;z-index:2}
-.flip-front .bad{font-style:italic;font-size:.95rem;line-height:1.5;color:rgba(0,0,0,.78);position:relative;z-index:2;margin:16px 0;border-top:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.35);padding:12px 0}
-.flip-front .bad div{margin-bottom:6px}
-.flip-front .cta{font-size:1.2rem;font-weight:900;text-transform:uppercase;text-align:center;position:relative;z-index:2}
-.flip-back{background:#fff;color:#1a1a1a;transform:rotateY(180deg);padding:24px;overflow-y:auto}
-.flip-back .bnum{font-size:.75rem;font-weight:800;color:var(--red2);text-transform:uppercase;letter-spacing:1px}
-.flip-back .bname{font-size:1.4rem;font-weight:900;color:var(--red2);margin:4px 0 14px;text-transform:uppercase}
+.flip-front{background:var(--red);color:#fff;padding:22px 20px;gap:12px;box-shadow:0 10px 30px rgba(224,30,43,.28)}
+.front-top{display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.front-num{width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.15rem}
+.front-cat{font-size:.7rem;text-transform:uppercase;letter-spacing:1px;opacity:.9;font-weight:800}
+.front-sit{font-size:clamp(1.05rem,4.6vw,1.35rem);font-weight:900;text-transform:uppercase;line-height:1.25;flex-shrink:0}
+.front-bad{flex:1;min-height:0;overflow-y:auto;background:rgba(255,255,255,.16);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:7px}
+.front-bad div{font-style:italic;font-size:clamp(.82rem,3.5vw,.94rem);line-height:1.4;color:#1a0000;font-weight:600}
+.front-bad::-webkit-scrollbar{width:4px}
+.front-bad::-webkit-scrollbar-thumb{background:rgba(0,0,0,.25);border-radius:4px}
+.front-cta{text-align:center;font-weight:900;text-transform:uppercase;font-size:clamp(1rem,4vw,1.2rem);flex-shrink:0;letter-spacing:.5px}
+.flip-back{background:#fff;color:#1a1a1a;transform:rotateY(180deg);padding:22px;overflow-y:auto}
+.flip-back .bnum{font-size:.72rem;font-weight:800;color:var(--red2);text-transform:uppercase;letter-spacing:1px}
+.flip-back .bname{font-size:clamp(1.15rem,4.5vw,1.4rem);font-weight:900;color:var(--red2);margin:4px 0 14px;text-transform:uppercase}
 .bsec{margin-bottom:14px;padding:12px 14px;border-radius:12px}
 .bsec.bad{background:rgba(224,30,43,.08)}
 .bsec.good{background:rgba(0,180,90,.08)}
 .bsec h4{font-size:.72rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
 .bsec.bad h4{color:#c0392b}
 .bsec.good h4{color:#1a8a4a}
-.bsec p{font-size:.88rem;line-height:1.5;color:#333;margin-bottom:8px}
+.bsec p{font-size:.86rem;line-height:1.5;color:#333;margin-bottom:8px}
 .bsec ul{list-style:none;display:flex;flex-direction:column;gap:6px}
 .bsec ul li{font-size:.82rem;font-weight:700;line-height:1.35;padding-left:16px;position:relative}
 .bsec ul li::before{content:"•";position:absolute;left:0;color:var(--red2)}
-.bbtns{display:flex;gap:8px;margin-top:14px}
-.bbtn{flex:1;padding:11px;border:none;border-radius:12px;cursor:pointer;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center;gap:6px}
+.bbtns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.bbtn{flex:1;min-width:90px;padding:11px;border:none;border-radius:12px;cursor:pointer;font-weight:700;font-size:.82rem;display:flex;align-items:center;justify-content:center;gap:5px}
+.bbtn-tr{background:var(--orange);color:#fff}
 .bbtn-ai{background:var(--purple-grad);color:#fff}
-.bbtn-tr{background:#FF6B00;color:#fff}
 .bbtn-ex{background:#f0f0f2;color:#1a1a1a;border:1px solid #ddd}
-.flip-hint{text-align:center;font-size:.75rem;color:var(--muted);margin-top:8px}
-
-.tod .flip{height:320px}
+.flip-hint{text-align:center;font-size:.75rem;color:var(--muted);margin-top:10px}
 
 footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--border);margin-top:60px}
 
 /* === ТРЕНАЖЁР === */
 .trainer-screen{position:fixed;inset:0;background:var(--bg);z-index:3000;display:none;flex-direction:column}
 .trainer-screen.open{display:flex}
-.trainer-head{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--border)}
+.trainer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border)}
 .trainer-head-left{display:flex;align-items:center;gap:14px}
 .trainer-icon{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#FF6B00,#FF9E00);display:flex;align-items:center;justify-content:center;font-size:1.4rem}
 .trainer-title{font-size:1.1rem;font-weight:800}
 .trainer-subtitle{font-size:.8rem;color:var(--muted)}
+.trainer-score{font-size:.85rem;font-weight:800;color:var(--green)}
 .trainer-close{background:rgba(255,255,255,.05);border:none;width:40px;height:40px;border-radius:50%;color:var(--text);font-size:1.2rem;cursor:pointer}
-.trainer-content{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;align-items:center;gap:20px}
-.trainer-card{width:100%;max-width:600px;background:var(--red);color:#fff;padding:32px 28px;border-radius:20px;position:relative;box-shadow:0 10px 40px rgba(224,30,43,.3)}
-.trainer-card .num-bg{position:absolute;right:-10px;bottom:-20px;font-size:200px;font-weight:900;line-height:.8;color:rgba(0,0,0,.12);pointer-events:none}
-.trainer-card .sit{font-size:1.5rem;font-weight:900;text-transform:uppercase;line-height:1.25;position:relative;z-index:2;margin-bottom:20px}
-.trainer-card .bad{font-style:italic;font-size:1rem;line-height:1.5;color:rgba(0,0,0,.78);position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.35);padding:12px 0;margin-bottom:20px}
-.trainer-card .bad div{margin-bottom:6px}
-.trainer-card .cta{font-size:1.3rem;font-weight:900;text-transform:uppercase;text-align:center;position:relative;z-index:2}
-.trainer-question{font-size:1.2rem;font-weight:700;text-align:center;margin:10px 0}
-.trainer-answers{width:100%;max-width:600px;display:flex;flex-direction:column;gap:12px}
-.trainer-answer{background:var(--card);border:2px solid var(--border);color:var(--text);padding:16px 20px;border-radius:14px;cursor:pointer;font-size:1rem;text-align:left;transition:all .2s}
-.trainer-answer:hover{border-color:var(--orange);background:var(--card2)}
-.trainer-answer.correct{border-color:var(--green);background:rgba(0,230,118,.1)}
-.trainer-answer.wrong{border-color:#FF3D57;background:rgba(255,61,87,.1)}
-.trainer-answer:disabled{cursor:not-allowed}
-.trainer-result{width:100%;max-width:600px;padding:20px;border-radius:14px;text-align:center}
-.trainer-result.correct{background:rgba(0,230,118,.1);border:1px solid var(--green)}
-.trainer-result.wrong{background:rgba(255,61,87,.1);border:1px solid #FF3D57}
-.trainer-result h3{font-size:1.3rem;margin-bottom:10px}
-.trainer-result p{font-size:.95rem;line-height:1.5;color:var(--muted)}
-.trainer-nav{display:flex;gap:12px;margin-top:10px}
-.trainer-nav button{padding:12px 24px;border:none;border-radius:12px;cursor:pointer;font-weight:700;font-size:.95rem}
-.trainer-nav .next{background:var(--orange);color:#fff}
-.trainer-nav .close{background:var(--card2);color:var(--text);border:1px solid var(--border)}
+.trainer-content{flex:1;overflow-y:auto;padding:22px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.trainer-card{width:100%;max-width:560px;background:var(--red);color:#fff;padding:26px 24px;border-radius:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 40px rgba(224,30,43,.3)}
+.trainer-card .tc-top{display:flex;justify-content:space-between;align-items:center}
+.trainer-card .tc-num{width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.15rem}
+.trainer-card .tc-cat{font-size:.7rem;text-transform:uppercase;letter-spacing:1px;opacity:.9;font-weight:800}
+.trainer-card .tc-sit{font-size:clamp(1.15rem,5vw,1.45rem);font-weight:900;text-transform:uppercase;line-height:1.25}
+.trainer-card .tc-ask{font-size:1rem;font-weight:800;text-align:center;margin-top:4px}
+.trainer-opts{width:100%;max-width:560px;display:flex;flex-direction:column;gap:12px}
+.tr-opt{background:var(--card);border:2px solid var(--border);color:var(--text);padding:15px 18px;border-radius:14px;cursor:pointer;font-size:.95rem;text-align:left;line-height:1.4;transition:all .15s;font-family:inherit}
+.tr-opt:hover:not(:disabled){border-color:var(--orange);background:var(--card2)}
+.tr-opt.correct{border-color:var(--green);background:rgba(0,230,118,.12)}
+.tr-opt.wrong{border-color:#FF3D57;background:rgba(255,61,87,.12)}
+.tr-opt:disabled{cursor:default;opacity:.95}
+.tr-feedback{width:100%;max-width:560px;padding:18px;border-radius:14px}
+.tr-feedback.ok{background:rgba(0,230,118,.1);border:1px solid var(--green)}
+.tr-feedback.no{background:rgba(255,61,87,.1);border:1px solid #FF3D57}
+.tr-feedback h3{font-size:1.2rem;margin-bottom:8px}
+.tr-feedback p{font-size:.9rem;line-height:1.5;color:var(--muted)}
+.tr-feedback b{color:var(--text)}
+.tr-nav{display:flex;gap:12px;width:100%;max-width:560px}
+.tr-nav button{flex:1;padding:14px;border:none;border-radius:12px;cursor:pointer;font-weight:700;font-size:.95rem}
+.tr-nav .next{background:var(--orange);color:#fff}
+.tr-nav .close{background:var(--card2);color:var(--text);border:1px solid var(--border)}
 
 /* === ПОМОЩНИК === */
 .helper-screen{position:fixed;inset:0;background:var(--bg);z-index:3000;display:none;flex-direction:column}
@@ -111,13 +114,13 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem;bo
 .msg.bot .msg-bubble{background:var(--card);border:1px solid var(--border);border-top-left-radius:4px}
 .msg.user .msg-bubble{background:var(--purple-grad);color:#fff;border-top-right-radius:4px}
 .helper-questions{display:flex;flex-direction:column;gap:8px;padding:0 24px 24px}
-.helper-q{background:var(--card);border:1px solid var(--border);color:var(--text);padding:12px 16px;border-radius:12px;cursor:pointer;font-size:.9rem;text-align:left}
+.helper-q{background:var(--card);border:1px solid var(--border);color:var(--text);padding:12px 16px;border-radius:12px;cursor:pointer;font-size:.9rem;text-align:left;font-family:inherit}
 .helper-q:hover{border-color:var(--orange);background:var(--card2)}
 .welcome{text-align:center;padding:40px 20px;color:var(--muted)}
 .welcome-icon{font-size:4rem;margin-bottom:16px}
 .welcome-title{font-size:1.5rem;font-weight:800;color:var(--text);margin-bottom:8px}
 .welcome-text{font-size:1rem;line-height:1.6;max-width:500px;margin:0 auto}
-@media(max-width:600px){.container{grid-template-columns:1fr}.flip{height:480px}}
+@media(max-width:600px){.container{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -144,22 +147,23 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem;bo
 
 <main class="container" id="cardsContainer"></main>
 
-<!-- ТРЕНАЖЁР -->
 <div class="trainer-screen" id="trainerScreen">
     <div class="trainer-head">
         <div class="trainer-head-left">
             <div class="trainer-icon">🎯</div>
             <div>
                 <div class="trainer-title">Тренажёр</div>
-                <div class="trainer-subtitle" id="trainerSubtitle">Выбери правильный ответ</div>
+                <div class="trainer-subtitle" id="trainerSubtitle">Выбери правильную фразу</div>
             </div>
         </div>
-        <button class="trainer-close" onclick="closeTrainer()">✕</button>
+        <div style="display:flex;align-items:center;gap:14px">
+            <div class="trainer-score" id="trainerScore">0 / 0</div>
+            <button class="trainer-close" onclick="closeTrainer()">✕</button>
+        </div>
     </div>
     <div class="trainer-content" id="trainerContent"></div>
 </div>
 
-<!-- ПОМОЩНИК -->
 <div class="helper-screen" id="helperScreen">
     <div class="helper-head">
         <div class="helper-head-left">
@@ -260,8 +264,7 @@ const tricks = [
 ];
 
 let currentTrick = null;
-
-function clean(s){ return s.replace(/[«»]/g,''); }
+function clean(s){ return String(s).replace(/[«»]/g,'').replace(/^[–—-]\s*/,'').trim(); }
 
 function makeFlip(item){
     const wrap = document.createElement('div');
@@ -272,10 +275,10 @@ function makeFlip(item){
     const front = document.createElement('div');
     front.className = 'flip-face flip-front';
     front.innerHTML =
-        '<div class="num-bg">'+item.number+'</div>'+
-        '<div class="sit">'+item.situation+'</div>'+
-        '<div class="bad">'+item.badPhrases.map(p=>'<div>'+clean(p)+'</div>').join('')+'</div>'+
-        '<div class="cta">Что делать?</div>';
+        '<div class="front-top"><div class="front-num">'+item.number+'</div><div class="front-cat">'+item.categoryName+'</div></div>'+
+        '<div class="front-sit">'+item.situation+'</div>'+
+        '<div class="front-bad">'+item.badPhrases.map(p=>'<div>'+clean(p)+'</div>').join('')+'</div>'+
+        '<div class="front-cta">Что делать?</div>';
 
     const back = document.createElement('div');
     back.className = 'flip-face flip-back';
@@ -288,7 +291,6 @@ function makeFlip(item){
 
     inner.appendChild(front); inner.appendChild(back);
     wrap.appendChild(inner);
-
     wrap.addEventListener('click', function(e){
         const act = e.target.getAttribute && e.target.getAttribute('data-act');
         if(act==='tr'){ e.stopPropagation(); openTrainer(item); return; }
@@ -307,8 +309,7 @@ function renderCards(data) {
         const col = document.createElement('div');
         col.appendChild(makeFlip(item));
         const hint = document.createElement('div');
-        hint.className = 'flip-hint';
-        hint.innerText = 'Нажми, чтобы перевернуть';
+        hint.className = 'flip-hint'; hint.innerText = 'Нажми, чтобы перевернуть';
         col.appendChild(hint);
         c.appendChild(col);
     });
@@ -325,7 +326,6 @@ function applyFilters() {
     });
     renderCards(filtered);
 }
-
 document.querySelectorAll('.filter-btn').forEach(btn=>{
     btn.onclick=function(){
         document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
@@ -344,83 +344,64 @@ function renderTOD() {
     holder.innerHTML='';
     holder.appendChild(makeFlip(t));
     const hint = document.createElement('div');
-    hint.className = 'flip-hint';
-    hint.innerText = 'Нажми, чтобы перевернуть';
+    hint.className = 'flip-hint'; hint.innerText = 'Нажми, чтобы перевернуть';
     holder.appendChild(hint);
 }
 
-// === ТРЕНАЖЁР ===
-let trainerItem = null;
-
-function openTrainer(item){
-    trainerItem = item;
+/* === ТРЕНАЖЁР (викторина на 4 варианта) === */
+let tScore=0, tTotal=0, tItem=null;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function buildOptions(item){
+    const correct = clean(item.rightPhrases[0]);
+    const pool = [];
+    tricks.forEach(t=>{ if(t.id!==item.id) t.rightPhrases.forEach(p=>pool.push(clean(p))); });
+    shuffle(pool);
+    const wrongs = [clean(item.badPhrases[0])];
+    for(const p of pool){ if(p!==correct && !wrongs.includes(p)){ wrongs.push(p); if(wrongs.length===4) break; } }
+    const opts = shuffle([correct,...wrongs.slice(0,3)]);
+    return {opts, correct};
+}
+function openTrainer(item){ tScore=0; tTotal=0; renderTrainer(item); document.getElementById('trainerScreen').classList.add('open'); }
+function renderTrainer(item){
+    tItem = item;
     document.getElementById('trainerSubtitle').innerText = 'Приём №'+item.number+' • '+item.categoryName;
+    document.getElementById('trainerScore').innerText = tScore+' / '+tTotal;
     const content = document.getElementById('trainerContent');
     content.innerHTML = '';
-
     const card = document.createElement('div');
-    card.className = 'trainer-card';
+    card.className='trainer-card';
     card.innerHTML =
-        '<div class="num-bg">'+item.number+'</div>'+
-        '<div class="sit">'+item.situation+'</div>'+
-        '<div class="bad">'+item.badPhrases.map(p=>'<div>'+clean(p)+'</div>').join('')+'</div>'+
-        '<div class="cta">Что делать?</div>';
+        '<div class="tc-top"><div class="tc-num">'+item.number+'</div><div class="tc-cat">'+item.categoryName+'</div></div>'+
+        '<div class="tc-sit">'+item.situation+'</div>'+
+        '<div class="tc-ask">Какая фраза — правильный ответ?</div>';
     content.appendChild(card);
-
-    const question = document.createElement('div');
-    question.className = 'trainer-question';
-    question.innerText = 'Выбери правильный ответ:';
-    content.appendChild(question);
-
-    const answers = document.createElement('div');
-    answers.className = 'trainer-answers';
-
-    const badPhrase = item.badPhrases[0];
-    const goodPhrase = item.rightPhrases[0];
-    const options = Math.random() > 0.5 ? [badPhrase, goodPhrase] : [goodPhrase, badPhrase];
-
-    options.forEach(opt => {
-        const btn = document.createElement('button');
-        btn.className = 'trainer-answer';
-        btn.innerText = opt;
-        btn.onclick = function(){
-            answers.querySelectorAll('.trainer-answer').forEach(b => b.disabled = true);
-            const isCorrect = opt === goodPhrase;
-            btn.classList.add(isCorrect ? 'correct' : 'wrong');
-            if(!isCorrect){
-                answers.querySelectorAll('.trainer-answer').forEach(b => {
-                    if(b.innerText === goodPhrase) b.classList.add('correct');
-                });
-            }
-            const result = document.createElement('div');
-            result.className = 'trainer-result ' + (isCorrect ? 'correct' : 'wrong');
-            result.innerHTML =
-                '<h3>'+(isCorrect?'✅ Правильно!':'❌ Неправильно')+'</h3>'+
-                '<p><b>'+(isCorrect?'Отлично!':'Правильный ответ: ')+'</b>'+goodPhrase+'</p>'+
-                '<p style="margin-top:10px"><b>Приём:</b> '+item.trickName+'</p>'+
-                '<p>'+item.rightText+'</p>';
-            content.appendChild(result);
-
-            const nav = document.createElement('div');
-            nav.className = 'trainer-nav';
-            nav.innerHTML = '<button class="next">Следующая карточка →</button><button class="close">Закрыть</button>';
-            nav.querySelector('.next').onclick = () => {
-                const idx = tricks.findIndex(t => t.id === item.id);
-                const next = tricks[(idx+1) % tricks.length];
-                openTrainer(next);
-            };
-            nav.querySelector('.close').onclick = closeTrainer;
+    const {opts,correct} = buildOptions(item);
+    const box = document.createElement('div'); box.className='trainer-opts';
+    opts.forEach(opt=>{
+        const b=document.createElement('button'); b.className='tr-opt'; b.innerText=opt;
+        b.onclick=function(){
+            box.querySelectorAll('.tr-opt').forEach(x=>{ x.disabled=true; if(x.innerText===correct) x.classList.add('correct'); });
+            const ok = opt===correct;
+            if(!ok) b.classList.add('wrong');
+            tTotal++; if(ok) tScore++;
+            document.getElementById('trainerScore').innerText = tScore+' / '+tTotal;
+            const fb=document.createElement('div'); fb.className='tr-feedback '+(ok?'ok':'no');
+            fb.innerHTML='<h3>'+(ok?'✅ Верно!':'❌ Мимо')+'</h3><p><b>Правильная фраза:</b> '+correct+'</p><p style="margin-top:8px"><b>Приём:</b> '+item.trickName+' — '+item.rightText+'</p>';
+            content.appendChild(fb);
+            const nav=document.createElement('div'); nav.className='tr-nav';
+            nav.innerHTML='<button class="next">Следующий вопрос →</button><button class="close">Закрыть</button>';
+            nav.querySelector('.next').onclick=()=>{ let r; do{ r=tricks[Math.floor(Math.random()*tricks.length)]; }while(r.id===item.id); renderTrainer(r); };
+            nav.querySelector('.close').onclick=closeTrainer;
             content.appendChild(nav);
+            content.scrollTop=content.scrollHeight;
         };
-        answers.appendChild(btn);
+        box.appendChild(b);
     });
-    content.appendChild(answers);
-    document.getElementById('trainerScreen').classList.add('open');
+    content.appendChild(box);
 }
-
 function closeTrainer(){ document.getElementById('trainerScreen').classList.remove('open'); }
 
-// === ПОМОЩНИК ===
+/* === ПОМОЩНИК === */
 function openHelper(item){
     currentTrick=item;
     document.getElementById('helperTitle').innerText=item.title;
@@ -433,11 +414,7 @@ function openHelper(item){
         {q:'📋 Какие ещё фразы?',a:item.rightPhrases.slice(1).map(p=>'• '+p).join('\n')||('Используй основную фразу: '+item.rightPhrases[0])}
     ];
     const box=document.getElementById('helperQuestions'); box.innerHTML='';
-    qs.forEach(q=>{
-        const b=document.createElement('button'); b.className='helper-q'; b.innerText=q.q;
-        b.onclick=()=>{ addHelperMsg('user',q.q); setTimeout(()=>addHelperMsg('bot',q.a),250); };
-        box.appendChild(b);
-    });
+    qs.forEach(q=>{ const b=document.createElement('button'); b.className='helper-q'; b.innerText=q.q; b.onclick=()=>{ addHelperMsg('user',q.q); setTimeout(()=>addHelperMsg('bot',q.a),250); }; box.appendChild(b); });
     document.getElementById('helperScreen').classList.add('open');
 }
 function addHelperMsg(role,text){
@@ -450,7 +427,7 @@ function addHelperMsg(role,text){
 }
 function closeHelper(){ document.getElementById('helperScreen').classList.remove('open'); }
 
-// === ЭКСПОРТ ===
+/* === ЭКСПОРТ === */
 function downloadCard(){
     if(!currentTrick){alert('Открой карточку');return;}
     const item=currentTrick;
