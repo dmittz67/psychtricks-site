@@ -10,7 +10,7 @@
 :root{--bg:#0a0a0c;--card:#16161a;--card2:#1c1c21;--orange:#FF6B00;--red:#e01e2b;--red2:#c0392b;--text:#fff;--muted:#8b8b99;--border:rgba(255,255,255,.06);--green:#00E676;--purple-grad:linear-gradient(135deg,#7B2CBF,#9D4EDD)}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--text);min-height:100vh}
-.header{display:flex;justify-content:space-between;align-items:center;max-width:1400px;margin:0 auto;padding:30px 20px 10px}
+.header{display:flex;justify-content:center;align-items:center;max-width:1400px;margin:0 auto;padding:30px 20px 10px}
 .logo{font-size:2.5rem;font-weight:800;background:linear-gradient(135deg,#FF6B00,#FF9E00);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 header{text-align:center;max-width:1400px;margin:0 auto}
 .controls{max-width:900px;margin:0 auto;padding:0 20px;display:flex;flex-direction:column;gap:20px}
@@ -265,7 +265,14 @@ const tricks = [
 ];
 
 let currentTrick = null;
+
+// Убирает кавычки, тире в начале и переводит в нормальный регистр (первая буква заглавная, остальное строчное, с сохранением заглавной после точки)
 function clean(s){ return String(s).replace(/[«»]/g,'').replace(/^[–—-]\s*/,'').trim(); }
+function toSentence(s){
+  s = clean(s);
+  if(!s) return s;
+  return s.split(/(?<=[.!?])\s+/).map(p => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase()).join(' ');
+}
 
 function makeFlip(item){
     const wrap = document.createElement('div');
@@ -349,8 +356,9 @@ function renderTrainer(item){
         '<div class="tc-sit">'+item.situation+'</div>'+
         '<div class="tc-ask">Что бы ты сказал?</div>';
     content.appendChild(card);
-    const correct = clean(item.rightPhrases[0]);
-    const wrong = clean(item.badPhrases[0]);
+    // Нормализуем регистр вариантов ответа
+    const correct = toSentence(item.rightPhrases[0]);
+    const wrong = toSentence(item.badPhrases[0]);
     const opts = Math.random() > 0.5 ? [correct, wrong] : [wrong, correct];
     const box = document.createElement('div'); box.className='trainer-opts';
     opts.forEach(opt=>{
